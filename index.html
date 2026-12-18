@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>태스크(TASK) 아트워크 모음</title>
+<meta name="claude:search" content="드라마 태스크(TASK)의 아트워크 세 가지(GaYA 10인 설정화, 캐릭터 시트 10인, 3부작 스토리보드)를 카드로 모아 둔 목록 페이지입니다. 카드를 누르면 구글 드라이브 이미지를 불러오는 개별 페이지로 들어갑니다.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#14110d;--ink:#efe6d2;--mute:#a89c84;--card:#1f1a14;--line:#3a3127;--acc:#e0b45a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR","Malgun Gothic",sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:56px 20px 28px}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:900;margin:0 0 14px}
+header p{margin:0;color:var(--mute);max-width:640px}
+main{max-width:1240px;margin:0 auto;padding:12px 20px 64px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px}
+a.card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .2s,border-color .2s}
+a.card:hover,a.card:focus-visible{transform:translateY(-4px);border-color:var(--acc);outline:none}
+.thumb{aspect-ratio:16/9;background:#2a231a;display:grid;place-items:center;color:var(--mute);font-size:14px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
+.body h2{margin:0;font-size:22px;line-height:1.2}
+.body p{margin:0;color:var(--mute);font-size:15px}
+.go{margin-top:auto;padding-top:10px;color:var(--acc);font-weight:700}
+footer{max-width:1240px;margin:0 auto;padding:0 20px 40px;color:var(--mute);font-size:13px}
+@media(prefers-reduced-motion:reduce){a.card{transition:none}a.card:hover{transform:none}}
+</style>
+<script src="drive-manifest.js"></script>
+</head>
+<body>
+<header>
+  <h1>태스크(TASK) 아트워크 모음</h1>
+  <p>세 가지 자료 중 하나를 골라 들어가면, 해당 구글 드라이브 폴더의 이미지를 불러와 보여 줍니다.</p>
+</header>
+<main id="list"></main>
+<footer>이미지는 Google Drive에서 불러옵니다. 이미지가 보이지 않으면 드라이브 폴더 공유 설정(링크가 있는 모든 사용자 - 뷰어)을 확인해 주세요.</footer>
+<script>
+{
+  const items = [
+    { key: 'gaya10', href: 'pages/gaya10.html', title: '주요 캐릭터 설정', desc: '한지·세피아·먹선 화풍의 주요 인물 10인 개인 설정화' },
+    { key: 'sheets', href: 'pages/sheets.html', title: '캐릭터 시트 10인', desc: '반실사 배우 콘셉트 · 전신 3방향 / 표정 4가지 / 설정 2컷' },
+    { key: 'storyboard', href: 'pages/storyboard.html', title: '3부작 스토리보드', desc: '19개 씬 · 57컷, Sketch·Color 컷 이미지와 참고 이미지' }
+  ];
+  const M = window.DRIVE_MANIFEST || {};
+  const pick = k => {
+    const f = (M[k] && M[k].files) || {};
+    const keys = Object.keys(f).filter(p => /\.(png|jpe?g|webp)$/i.test(p) && !/참고/.test(p)).sort();
+    return keys.length ? 'https://lh3.googleusercontent.com/d/' + f[keys[0]] + '=w900' : '';
+  };
+  const list = document.getElementById('list');
+  for (const it of items) {
+    const a = document.createElement('a');
+    a.className = 'card';
+    a.href = it.href;
+    const t = document.createElement('div');
+    t.className = 'thumb';
+    const u = pick(it.key);
+    if (u) { const img = new Image(); img.referrerPolicy = 'no-referrer'; img.alt = ''; img.src = u; t.append(img); } else t.textContent = it.title;
+    const b = document.createElement('div');
+    b.className = 'body';
+    const h = document.createElement('h2'); h.textContent = it.title;
+    const p = document.createElement('p'); p.textContent = it.desc;
+    const g = document.createElement('span'); g.className = 'go'; g.textContent = '들어가기 →';
+    b.append(h, p, g);
+    a.append(t, b);
+    list.append(a);
+  }
+}
+</script>
+</body>
+</html>
